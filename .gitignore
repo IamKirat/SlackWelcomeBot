@@ -28,3 +28,4 @@ node_modules/
 .env.production.local
 .env.local
 dist/
+.groot-cursor
