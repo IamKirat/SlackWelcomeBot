@@ -24,8 +24,8 @@ app.event("member_joined_channel", async ({ event, client }) => {
   });
 });
 
-app.event("app_mention", async ({ event, say }) => {
-  if (!allowed(event.channel)) return;
+app.event("message", async ({ event, say, context }) => {
+  if (!allowed(event.channel) || event.subtype || !("text" in event) || !event.text || !event.text.includes("<@" + context.botUserId + ">")) return;
   const input = event.text.replace(/<@[^>]+>/g, "").trim().toLowerCase();
   const thread_ts = event.thread_ts || event.ts;
   if (input === "tip") {
@@ -42,3 +42,4 @@ app.event("app_mention", async ({ event, say }) => {
   await app.start(Number(process.env.PORT || 3000));
   app.logger.info("Groot is running!");
 })().catch(error => { console.error(error); process.exit(1); });
+

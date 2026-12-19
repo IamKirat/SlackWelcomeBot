@@ -22,6 +22,7 @@ npm run build
 npm start
 ```
 
-Subscribe to the `member_joined_channel` and `app_mention` bot events and give the bot `chat:write`, `channels:read` and `app_mentions:read` scopes. Add it to your channel. Slack should send events to your public server's `/slack/events` endpoint.
+Subscribe to the `member_joined_channel` and `message.channels` bot events and give the bot `chat:write`, `channels:read` and `channels:history` scopes. Add it to your channel. Slack should send events to your public server's `/slack/events` endpoint.
 
 Demo: [Join #task-force](https://hackclub.slack.com/archives/C0CUYA90664).
+
